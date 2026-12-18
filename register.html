@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Password Authentication System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="register">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <span>Password Authentication System</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Login</a>
+        <a class="nav-link active" href="register.html">Register</a>
+        <a class="nav-link" href="rules.html">Rules &amp; Users</a>
+        <span id="backend-badge" class="mode-badge" title="Runtime connection mode">Checking…</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main page-centered">
+    <section class="auth-card auth-card-wide" aria-labelledby="register-heading">
+      <h1 id="register-heading" class="card-title">Create Account</h1>
+
+      <div id="register-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username</label>
+          <input
+            id="reg-username"
+            name="username"
+            type="text"
+            class="form-input"
+            placeholder="e.g. student01 (no spaces)"
+            autocomplete="username"
+            required
+          >
+          <p id="reg-username-error" class="field-error hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <div class="input-wrapper">
+            <input
+              id="reg-password"
+              name="password"
+              type="password"
+              class="form-input has-toggle"
+              placeholder="8–20 chars, upper, lower, digit, symbol"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="toggle-visibility"
+              data-toggle-password="reg-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <p id="reg-password-error" class="field-error hidden"></p>
+        </div>
+
+        <div class="strength-block" aria-live="polite">
+          <div class="strength-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reg-strength-progressbar">
+            <div class="strength-fill" id="reg-strength-fill"></div>
+          </div>
+          <p class="strength-label" id="reg-strength-text">Strength: Enter a password</p>
+        </div>
+
+        <div class="validation-report" aria-label="Password validation report">
+          <h2 class="report-title">Password Validation Report</h2>
+          <ul class="rule-checklist" id="reg-rule-list">
+            <li class="rule-item" data-rule="length">
+              <span class="rule-dot" aria-hidden="true"></span>
+              <span><strong>Password Length Rule:</strong> 8 to 20 characters</span>
+            </li>
+            <li class="rule-item" data-rule="case">
+              <span class="rule-dot" aria-hidden="true"></span>
+              <span><strong>Letter Case Rule:</strong> Uppercase and lowercase letters</span>
+            </li>
+            <li class="rule-item" data-rule="digitSymbol">
+              <span class="rule-dot" aria-hidden="true"></span>
+              <span><strong>Digit and Symbol Rule:</strong> At least one digit and special character</span>
+            </li>
+            <li class="rule-item" data-rule="restriction">
+              <span class="rule-dot" aria-hidden="true"></span>
+              <span><strong>Restricted Content Rule:</strong> No spaces, no common passwords, no username</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-confirm">Confirm Password</label>
+          <div class="input-wrapper">
+            <input
+              id="reg-confirm"
+              name="confirmPassword"
+              type="password"
+              class="form-input has-toggle"
+              placeholder="Re-enter password"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="toggle-visibility"
+              data-toggle-password="reg-confirm"
+              aria-label="Show confirm password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <p id="reg-confirm-error" class="field-error hidden"></p>
+        </div>
+
+        <button type="submit" id="register-submit" class="btn btn-primary btn-block">REGISTER</button>
+      </form>
+
+      <div class="card-footer-links">
+        <span>Already registered?</span>
+        <a href="index.html">Secure Login</a>
+        <span class="divider" aria-hidden="true">|</span>
+        <a href="rules.html">View password rules</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
